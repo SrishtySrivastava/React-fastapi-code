@@ -25,14 +25,27 @@ function App(){
 });
         });
     }
-    function addstudent() {
+    
+function addstudent() {
+
+    let id = document.getElementById("id").value;
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let college = document.getElementById("college").value;
+
+    if (id === "" || name.trim() === "" || age === "" || college.trim() === "") {
+        alert("Please fill all fields");
+        return;
+    }
 
     let student = {
-        student_id: Number(document.getElementById("id").value),
-        name: document.getElementById("name").value,
-        age: Number(document.getElementById("age").value),
-        college: document.getElementById("college").value
+        student_id: Number(id),
+        name: name,
+        age: Number(age),
+        college: college
     };
+
+    console.log("Student Data:", student);
 
     fetch("http://127.0.0.1:8000/student_data", {
         method: "POST",
@@ -59,6 +72,7 @@ function App(){
         alert("Student not added");
     });
 }
+
     function deletestudent(id){
         fetch("http://127.0.0.1:8000/student_delete/"+id,{
             method:"DELETE"
